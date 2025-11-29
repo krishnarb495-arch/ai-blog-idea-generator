@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Blog Idea Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0d1117;
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+    .box {
+      width: 90%;
+      max-width: 500px;
+      margin: auto;
+      background: #161b22;
+      padding: 20px;
+      border-radius: 12px;
+    }
+    input {
+      width: 90%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 15px;
+    }
+    button {
+      background: #3a86ff;
+      padding: 12px 25px;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #output {
+      margin-top: 20px;
+      font-size: 18px;
+      line-height: 26px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>AI Blog Idea Generator</h1>
+  <p>Instantly generate unique and viral blog post ideas using AI.</p>
+
+  <div class="box">
+    <input type="text" id="topic" placeholder="Enter your niche (e.g. fitness, tech)" />
+    <button onclick="generateIdea()">Generate Ideas</button>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function generateIdea() {
+      const topic = document.getElementById("topic").value;
+      if (!topic) {
+        alert("Please enter a niche/topic!");
+        return;
+      }
+
+      const ideas = [
+        `Top 10 ${topic} Secrets Experts Don't Want You to Know`,
+        `How to Become a ${topic} Pro in 7 Days`,
+        `${topic} Trends That Will Dominate 2025`,
+        `The Ultimate Beginner Guide to ${topic}`,
+        `Why Everyone is Talking About ${topic} — Explained!`,
+        `5 Mistakes to Avoid in ${topic}`,
+        `How ${topic} Can Change Your Life Forever`,
+        `The Future of ${topic}: What You Must Know`
+      ];
+
+      const randomIdea = ideas[Math.floor(Math.random() * ideas.length)];
+      document.getElementById("output").innerHTML = `<b>${randomIdea}</b>`;
+    }
+  </script>
+
+</body>
+</html>
